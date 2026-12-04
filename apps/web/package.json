@@ -1,0 +1,9 @@
+{
+  "name": "laffa-web",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LAFFA Arabic-first local marketplace web client",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
