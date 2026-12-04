@@ -45,6 +45,7 @@ function showAuth(register=false) {
   $('#switch').onclick=()=>showAuth(!register);
   $('#auth-form').onsubmit=async e=>{
     e.preventDefault(); const form=Object.fromEntries(new FormData(e.currentTarget).entries());
+    if (register && !String(form.email || '').trim()) delete form.email;
     const btn=e.currentTarget.querySelector('button'); btn.disabled=true; btn.textContent='لحظة واحدة...';
     try { setSession(await request(register?'/auth/register':'/auth/login',{method:'POST',body:JSON.stringify(form)})); render(); }
     catch(err){toast(err.message,true);btn.disabled=false;btn.textContent=register?'إنشاء الحساب':'تسجيل الدخول';}
